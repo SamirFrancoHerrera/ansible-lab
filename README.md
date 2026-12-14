@@ -1,12 +1,18 @@
 # ansible-lab
 
-Laboratorio de automatización con Ansible sobre dos nodos Ubuntu en VirtualBox.
+Laboratorio de automatización con Ansible sobre dos nodos Ubuntu en VirtualBox. El objetivo es practicar infraestructura como código con un enfoque realista: inventario, roles, idempotencia, linting y despliegue reproducible.
 
-**Estado:** en construcción. Completadas la base del proyecto (estructura,
-inventario, calidad de código) y la Fase 1: instalación de Docker Engine desde el
-repositorio oficial y despliegue de nginx en contenedor. Las fases de Ansible
-Vault, alta disponibilidad active-passive y Kubernetes (k3s) están planificadas y
-se documentarán aquí a medida que se implementen.
+## Qué demuestra
+
+- **Ansible fundamentals:** inventario estático, `group_vars/host_vars`, roles, playbooks por tags y configuración de proyecto (`ansible.cfg`).
+- **Automatización de Docker:** instalación de Docker Engine desde el repositorio oficial (formato deb822), despliegue de Nginx con `docker compose` y templates Jinja2.
+- **Calidad operativa:** validación con `yamllint`/`ansible-lint` e idempotencia (`changed=0` en la segunda ejecución).
+- **Evolución por fases:** base de HA con Keepalived y bootstrap de clúster k3s (server/agent) en el mismo laboratorio.
+
+## Estado
+
+- **Fase 1 (completada):** base del proyecto + rol `docker` (instala Docker y despliega Nginx).
+- **Fases 2-4 (en el repositorio / experimentales):** roles/playbooks para hardening básico, Keepalived (VIP activo-pasivo) y k3s. La documentación detallada se irá ampliando por fase.
 
 ## Arquitectura
 
@@ -286,3 +292,7 @@ y el último en cargarse ganaría.
 | 2 | Ansible Vault + Basic Auth (htpasswd + handler reload) | Completada |
 | 3 | Active-passive con keepalived (VIP 192.168.56.100, unicast, auth PASS) | Completada |
 | 4 | Clúster k3s (server + agent) | Completada |
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE).
